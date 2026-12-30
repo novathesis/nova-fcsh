@@ -1,8 +1,30 @@
-# novathesis Template Changelog (v1.0.0 - v8.5.0)
+# novathesis Template Changelog (v1.0.0 - v8.6.1)
 
-This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.5.0**.
+This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.6.1**.
 
 ---
+
+## v8.6.1 (2026-11-27)
+
+### What was fixed
+*   **With an author-year citation style (e.g. `style=apa`), the AI-disclosure footnotes cited in the narrative form**, printing "LuaLaTeX The LaTeX Project team, 1985" and "GAIDeT taxonomy Suchikova et al., 2026" without parentheses. The bundled `aidisclose` is now v1.13.2, which cites with `\parencite` when it is available. Numeric styles are unchanged.
+*   **The GAIDeT reference printed its third author as "da Silva, J. A. T."** The surname is now protected (`{Teixeira da Silva}`) in `fix-bib.bib`.
+*   **With `style=apa`, the reference to the template printed its title as "the manual: a latex template…"**, lowercased by APA's sentence casing. "The Manual" and "LaTeX" are now protected, so the title matches the Zenodo record in every style.
+*   **The colophon ran the reference to the template into "This is a PDF/A-2b archival copy."** (and, with `style=apa`, spaced out the DOI URL). The PDF/A sentence now starts its own paragraph.
+*   **A school that awards a single degree no longer erases the author's choice of the variant of that degree.** `nova/fct/cbbi`, `nova/fct/di-adc` and `atlantica/cea` now use the guard that `upl/isel` already had, so `doctype=mscplan` is no longer silently turned into `msc`. `\@DOCCLASS` is frozen again once the school's file has been read, so a dissertation in these schools is no longer mistaken for a dissertation plan (which stopped the build with "Key … not found in memory 'DissertationPlan'"); `nova/fct/cbbi` now reads the degree name by class, and `upl/isel` takes the `msc` wording for `mscplan`.
+*   **Two error messages now say what is wrong.** `school=uminho` (a university, not a school) stops at the option and says where its schools are; an invalid degree names the school, lists the degrees it offers and says to put `doctype` *above* the school line.
+
+### Documentation
+*   The README counts the schools from the repository: 30 schools in 11 institutions.
+
+## v8.6.0 — Albatross: Crossing the Atlantic (2026-10-30)
+
+### What's new
+*   **Support for Atlântica — Instituto Universitário** (`school=atlantica/cea`, BSc in Ciências da Engenharia Aeronáutica; [#436](https://github.com/joaomlourenco/novathesis/issues/436)), following the school's *Normas para Apresentação e Discussão do Projecto Final de Licenciatura* (February 2019) and the layout of a dozen real Atlântica theses: A4, two-sided, Times New Roman 12pt with 1.5 line spacing and 12pt after paragraphs, footnotes in 8pt, margins 3 / 3.5 / 3.5 (inner) / 2.5 (outer) cm with the header 1.8cm and the footer 1.5cm from the edge of the paper, chapters on right-hand pages, and on every page the title and the degree name in the header and the author, the date and the page in the footer. It has the cover and the title page (without figures), the "sole responsibility" statement on its own right-hand page, an optional dedication, and the optional reproduction declaration on the back of the title page (off by default: enable it with `print/copyright=true`; its text is a generic placeholder, the official one is on Atlântica's intranet).
+*   **The student number can be printed on the cover** with `\SetAuthorStudentNumber*()={12345}` in `0-Config/3_cover.tex`. Only the Atlântica covers print it; it is ignored elsewhere.
+
+### What was fixed
+*   **`style/font=times` needed Times New Roman, Helvetica and Courier New to be installed** when compiled with LuaLaTeX/XeLaTeX, so it failed on Overleaf and on most Linux systems. Each missing font is now replaced by its metric-compatible TeX Gyre clone (Termes, Heros, Cursor), which ships with TeX Live.
 
 ## v8.5.0 — Kingfisher: Landing Where There Is No Water (2026-10-10)
 

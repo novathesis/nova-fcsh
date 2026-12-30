@@ -4,7 +4,7 @@
 %%  novathesis — nt-setup.sty
 %% ----------------------------------------------------------------------------
 %%
-%% Version 8.5.0 (2026-10-10)
+%% Version 8.6.1 (2026-11-27)
 %% Copyright (C) 2004-26 by João M. Lourenço <joao.lourenco@fct.unl.pt>
 %% Departamento de Informática (www.di.fct.unl.pt)
 %% Faculdade de Ciências e Tecnologia (www.fct.unl.pt)
@@ -920,6 +920,17 @@
                {}
   }
 
+% The school's own file may have set the doctype -- nova/fct/cbbi takes msc,
+% atlantica/cea bsc -- and that is a legitimate thing for a school that awards
+% one degree to say. \@DOCTYPE follows the option, but \@DOCCLASS was frozen
+% above, before this file was read, and \ifmaindoc compares the two: left
+% stale, it reports a dissertation as a dissertation PLAN, and \ifphddoc,
+% \ifmscdoc and \ifbscdoc answer for the degree the document started as.
+% Freeze it again now that the school has had its say.
+\ExplSyntaxOn
+\xdef\@DOCCLASS{\prop_item:Ne \c__nt_docclass_prop {\@DOCTYPE}}
+\ExplSyntaxOff
+
 \ValidateLtxProcessor{\@UNIV}{\@SCHL}{\@DEGREEACR}
 \ValidateDegree{\@UNIV}{\@SCHL}{\@DEGREEACR}
 
@@ -1112,6 +1123,13 @@
 }
 
 
+% nt-spine.sty declares itself with \ProvidesExplPackage but is \input from the
+% class, where LaTeX would warn "You have requested document class
+% 'novathesis', but the document class provides 'nt-spine'".  Make the "current
+% file" match the declaration while it is read, then restore it.
+\let\@nt@savedcurrname\@currname
+\let\@nt@savedcurrext\@currext
+\def\@currname{nt-spine}\def\@currext{sty}
 \InputIfFileExistsInDirsTF {nt-spine.sty}
   {%
     {\DIRSCHOOLS/\@UNIV/\@SCHL},
@@ -1120,6 +1138,8 @@
   }
   {} % true
   {\ClassError{novathesis}{No 'nt-spine' file found.}{}}%
+\let\@currname\@nt@savedcurrname
+\let\@currext\@nt@savedcurrext
 
 \ifoptionequal{/novathesis/spine/layout}{false}
   {}% skip the spine
